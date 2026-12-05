@@ -1,3 +1,7 @@
+/**
+ * @ru Публичная точка входа пакета аутентификации Hyperttp.
+ * @en Public entry point for the Hyperttp authentication package.
+ */
 export { AUTH_IDENTITY_STATE_KEY } from "./auth.js";
 export { withAuth } from "./plugin.js";
 export type {

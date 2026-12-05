@@ -1,5 +1,30 @@
 # Changelog
 
+## [3.0.4] - 2026-12-03
+
+### Changed
+
+- Allow `onRequest` to return directly when authentication callbacks return directly, while preserving promise results for asynchronous providers and thenables.
+- Use `hformen` to encode query API keys.
+- Prefer `Buffer` for Basic credential encoding when it is available, retaining the Web API fallback.
+- Update `@hyperttp/types` to `^0.5.8` and development tooling dependencies.
+
+### Fixed
+
+- Replace existing authentication headers case-insensitively across supported header containers.
+- Preserve WHATWG origin matching semantics for canonical and noncanonical HTTP(S) URLs before credential providers run.
+
+### Tests
+
+- Added explicit Node.js, Bun, Deno, and real headless Chromium test commands plus a sequential fail-fast `test:all` matrix; retained the existing `test` command. The full shared suite runs without runtime skips or Node API polyfills, using `@vitest/browser-playwright@5.1.2` matched to installed Vitest.
+- Replaced the Node-only Basic-auth test oracle with fixed UTF-8/Base64 fixtures; native-backend checks now respect the runtime encoder while retaining explicit Web fallback and missing-encoder coverage.
+- Add coverage for synchronous and thenable callback boundaries, header conversion, origin normalization, and credential error ordering.
+
+### Tooling
+
+- Add root-level `tsconfig.test.json` and include source and test typechecking in the `typecheck` command.
+- Add GitHub Actions quality/build checks and Node.js, Bun, Deno, and Chromium runtime jobs; create a missing `v<version>` tag only after all required jobs succeed on a push to `main`, without replacing existing tags.
+
 ## [1.0.2] - 2026-11-02
 
 ### Added
